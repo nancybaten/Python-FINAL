@@ -1,0 +1,98 @@
+'''
+The following program randomly generates 10 shapes that are in a list. You are given three options to display results.
+
+Course: ITM 313-02
+Assignment: FINAL
+Author: Nancy Baten
+'''
+import math
+import random
+import tkinter as tk
+
+class Circle:
+    def __init__(self):
+        self.__radius = 4.3
+
+    def findArea(self):
+        return math.pi * self.__radius ** 2
+
+    def display(self):
+        return "Circle"
+
+class Square:
+    def __init__(self):
+        self.__side = 4.0
+
+    def findArea(self):
+        return self.__side ** 2
+
+    def display(self):
+        return "Square"
+
+class Cuboid:
+    def __init__(self):
+        self.__length = 10
+        self.__width = 4
+        self.__height = 8
+
+    def findArea(self):
+        return 2 * (self.__length * self.__width + self.__length * self.__height + self.__width * self.__height)
+
+    def display(self):
+        return "Cuboid"
+
+shapesGenerator = []
+for _ in range(10):
+    randomNumber = random.randint(0, 2)
+    if randomNumber == 0:
+        shapesGenerator.append(Circle())
+    elif randomNumber == 1:
+        shapesGenerator.append(Square())
+    else:
+        shapesGenerator.append(Cuboid())
+
+def saveInFile():
+    filename = input("Enter filename: ")
+    with open(filename, "a") as file:
+        file.write("\n-----------------\n")
+        for shape in shapesGenerator:
+            file.write(f"Shape: {shape.display()}, Area: {shape.findArea():.2f}\n")
+    print(f"Results saved in {filename} successfully")
+            
+def printOnScreen():
+    for shape in shapesGenerator:
+        print(f"Shape: {shape.display()}, Area: {shape.findArea():.2f}")
+    print("Results displayed as Option successfully")
+
+def displayInsideGui():
+    window = tk.Tk()
+    window.title("Results")
+    for shape in shapesGenerator:
+        tk.Label (window, text=f"Shape: {shape.display()}, Area: {shape.findArea():.2f}").pack()
+    print("Results displayed as Option 3 successfully")    
+    window.mainloop()
+
+print("Welcome to my shape generator!")
+
+while True:
+    print("Please select which option to run the program:")
+    print("1. Save the results into a file. The program should ask the user to input a file name.")
+    print("2. Print the results on the screen")
+    print("3. Print the results inside a GUI Windows")
+    print("4. Exit")
+ 
+    choice = int(input("Enter: "))
+
+    if choice == 1:
+        saveInFile()
+    elif choice == 2:
+        printOnScreen()
+    elif choice == 3:
+        displayInsideGui()
+    elif choice == 4:
+        print("Goodbye!")
+        break
+    else:
+        print("Plese choose from the options given")
+    
+    
